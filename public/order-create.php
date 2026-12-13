@@ -27,7 +27,8 @@ if($_SERVER['REQUEST_METHOD']==='POST') {
   } catch(Throwable $ex) { if($pdo->inTransaction()) $pdo->rollBack(); $error=$ex->getMessage(); }
  }
 }
-require_once __DIR__.'/../includes/layout.php'; $pageTitle='Create order'; $active='orders';
+$pageTitle='Create order'; $active='orders';
+require_once __DIR__.'/../includes/layout.php';
 ?>
 <div class="section-heading"><div><span class="eyebrow">NEW SALE</span><h2>Start an order</h2></div><a class="text-link" href="orders.php">← Back to orders</a></div>
 <?php if($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
