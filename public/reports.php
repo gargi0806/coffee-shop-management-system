@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 session_start(); require_once __DIR__.'/../includes/db.php'; require_once __DIR__.'/../includes/auth.php'; requireLogin();
-require_once __DIR__.'/../includes/layout.php'; $pageTitle='Sales reports'; $active='reports';
+$pageTitle='Sales reports'; $active='reports';
+require_once __DIR__.'/../includes/layout.php';
 $daily=$pdo->query("SELECT DATE(created_at) day, COUNT(*) orders_count, SUM(total) revenue FROM orders WHERE status <> 'cancelled' AND created_at >= CURDATE()-INTERVAL 6 DAY GROUP BY DATE(created_at) ORDER BY day DESC")->fetchAll();
 $best=$pdo->query("SELECT product_name,SUM(quantity) units,SUM(line_total) revenue FROM order_items GROUP BY product_name ORDER BY units DESC LIMIT 5")->fetchAll();
 ?>
