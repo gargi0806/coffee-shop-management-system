@@ -1,76 +1,56 @@
 # Brew & Bean — Coffee Shop Management System
 
-A full-stack coffee shop operations app for managing the menu, customer orders, billing, inventory, and sales reporting.
-
-> **Status:** Initial portfolio implementation. This repository contains a runnable PHP + MySQL application scaffold. Test locally with the setup steps below before using it as a production system.
+A PHP and MySQL web application for day-to-day coffee shop operations. The app includes a staff sign-in, sales overview, product catalog, order workflow, stock adjustments, and sales reports.
 
 ## Features
 
-- Admin/staff sign-in with PHP sessions and password hashing
-- Dashboard with daily sales, order counts, and low-stock indicators
-- Menu management (create, edit, deactivate products)
-- Order workflow (create orders, add line items, update status)
-- Bill totals calculated server-side from current menu prices
-- Inventory quantity tracking and stock adjustment
-- Sales summary and recent-order reporting
-- Prepared SQL statements, CSRF protection, and server-side validation
+- Secure sign-in using PHP sessions and password hashing
+- Dashboard showing today's revenue, order count, orders in progress, and low-stock count
+- Menu catalog with seeded sample products and add-item workflow
+- Create customer orders with multiple products
+- Server-side price calculation, 5% sample tax, and stock deduction in a database transaction
+- Update order status: pending, preparing, ready, completed, or cancelled
+- Inventory view and manual stock adjustment
+- Daily sales summary and best-selling products
+- Prepared SQL statements, output escaping, and CSRF tokens on forms
 
-## Tech stack
+## Built with
 
-- PHP 8.1+
-- MySQL 8.0+ / MariaDB
-- HTML5, CSS3, vanilla JavaScript
-- Bootstrap 5 (CDN)
-- Apache / XAMPP
+PHP 8.1+, MySQL 8 / MariaDB, HTML, CSS, JavaScript, Bootstrap 5, Apache.
 
-## Run locally
+## Run locally with XAMPP
 
-1. Install XAMPP (or PHP 8.1+, MySQL and Apache separately).
-2. Clone this repository into your web root, e.g. `C:\\xampp\\htdocs\\coffee-shop-management-system`.
-3. Start Apache and MySQL.
-4. Open phpMyAdmin and import `database/schema.sql`.
-5. Copy `config/config.example.php` to `config/config.php` and set your database credentials.
-6. Visit `http://localhost/coffee-shop-management-system/public/`.
+1. Install XAMPP and start **Apache** and **MySQL**.
+2. Clone or download this repository into `C:\xampp\htdocs\coffee-shop-management-system`.
+3. Open phpMyAdmin at `http://localhost/phpmyadmin`.
+4. Import `database/schema.sql`. This creates the `coffee_shop` database and sample menu items.
+5. Copy `config/config.example.php` to `config/config.php`. Update the database host, name, username, and password if yours differ. The local XAMPP defaults are usually host `127.0.0.1`, database `coffee_shop`, user `root`, blank password.
+6. Open a terminal in the project folder and run:
+   ```bash
+   php setup-admin.php
+   ```
+   Enter an admin name, email, and password of at least 12 characters.
+7. Visit **http://localhost/coffee-shop-management-system/public/** and sign in with the credentials you created.
 
-**Demo admin:** create the first admin via the one-time setup script at `/setup-admin.php`. Delete that script after creating the account. Do not deploy it publicly.
+### Important setup notes
+
+- `config/config.php` is intentionally ignored by Git. Never commit real database credentials.
+- Run the admin setup script only from the command line on your own machine. Do not expose it on a public server; remove it from hosted deployments after creating the first admin.
+- The 5% tax is a demonstration rate, not tax or accounting advice. Change it in `public/order-create.php` if needed.
+- This project is intended as a student portfolio/demo application. Test it in your own environment before using real customer or payment data.
 
 ## Project structure
 
 ```
-config/
-  config.example.php
-database/
-  schema.sql
-includes/
-  auth.php
-  csrf.php
-  db.php
-  functions.php
-public/
-  assets/css/style.css
-  assets/js/app.js
-  index.php
-  login.php
-  logout.php
-  dashboard.php
-  menu.php
-  orders.php
-  order-create.php
-  inventory.php
-  reports.php
-setup-admin.php
+config/                 Example database configuration
+database/schema.sql     Database schema and sample menu data
+includes/               Database, authentication, CSRF and layout helpers
+public/                 Web root and application pages
+public/assets/css/      Responsive dashboard styles
+public/assets/js/       Small client-side form interaction
+setup-admin.php         Local CLI admin account initializer
 ```
 
-## Security notes
+## Current limitations
 
-- Keep `config/config.php` out of version control.
-- Change the default credentials and use HTTPS in any hosted deployment.
-- The setup script is only for local initialization; remove it after use.
-- This is a learning/portfolio project, not a certified point-of-sale product.
-
-## Roadmap
-
-- Add automated tests and role-based permissions
-- Add printable invoice view
-- Add deployment guide for a managed PHP/MySQL host
-- Add screenshots and a short demo video after testing
+The app does not process real payments, send email/SMS, or provide printable tax invoices. Menu items can be added; edit/deactivate workflows and automated tests are future improvements.
