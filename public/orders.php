@@ -6,7 +6,8 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
  if (in_array($status,['pending','preparing','ready','completed','cancelled'],true)) { $s=$pdo->prepare('UPDATE orders SET status=? WHERE id=?'); $s->execute([$status,$id]); $_SESSION['flash']=['message'=>'Order status updated.','type'=>'success']; }
  header('Location: orders.php'); exit;
 }
-require_once __DIR__.'/../includes/layout.php'; $pageTitle='Order management'; $active='orders';
+$pageTitle='Order management'; $active='orders';
+require_once __DIR__.'/../includes/layout.php';
 $orders=$pdo->query('SELECT * FROM orders ORDER BY id DESC LIMIT 100')->fetchAll();
 ?>
 <div class="section-heading"><div><span class="eyebrow">LIVE SERVICE QUEUE</span><h2>Customer orders</h2></div><a class="btn btn-coffee" href="order-create.php">+ New order</a></div>
