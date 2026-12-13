@@ -2,7 +2,8 @@
 declare(strict_types=1);
 session_start(); require_once __DIR__.'/../includes/db.php'; require_once __DIR__.'/../includes/auth.php'; require_once __DIR__.'/../includes/csrf.php'; requireLogin();
 if($_SERVER['REQUEST_METHOD']==='POST') { verifyCsrf(); $id=(int)($_POST['id']??0); $qty=filter_var($_POST['stock']??null,FILTER_VALIDATE_INT); if($qty!==false && $qty>=0) { $s=$pdo->prepare('UPDATE products SET stock_quantity=? WHERE id=?'); $s->execute([$qty,$id]); $_SESSION['flash']=['message'=>'Inventory updated.','type'=>'success']; } header('Location: inventory.php'); exit; }
-require_once __DIR__.'/../includes/layout.php'; $pageTitle='Inventory'; $active='inventory'; $items=$pdo->query('SELECT id,name,stock_quantity,price FROM products WHERE is_active=1 ORDER BY stock_quantity ASC')->fetchAll();
+$pageTitle='Inventory'; $active='inventory';
+require_once __DIR__.'/../includes/layout.php'; $items=$pdo->query('SELECT id,name,stock_quantity,price FROM products WHERE is_active=1 ORDER BY stock_quantity ASC')->fetchAll();
 ?>
 <div class="section-heading"><div><span class="eyebrow">STOCK CONTROL</span><h2>Inventory levels</h2></div></div>
 <div class="table-card table-responsive"><table class="table align-middle"><thead><tr><th>PRODUCT</th><th>UNIT PRICE</th><th>ON HAND</th><th>STOCK STATUS</th><th>ADJUST QUANTITY</th></tr></thead><tbody>
