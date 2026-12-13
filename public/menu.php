@@ -9,7 +9,8 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
  } else $_SESSION['flash']=['message'=>'Enter a valid name, price and stock quantity.','type'=>'danger'];
  header('Location: menu.php'); exit;
 }
-require_once __DIR__.'/../includes/layout.php'; $pageTitle='Menu management'; $active='menu';
+$pageTitle='Menu management'; $active='menu';
+require_once __DIR__.'/../includes/layout.php';
 $products=$pdo->query('SELECT p.*,c.name category FROM products p LEFT JOIN categories c ON c.id=p.category_id WHERE p.is_active=1 ORDER BY p.name')->fetchAll();
 $categories=$pdo->query('SELECT * FROM categories ORDER BY name')->fetchAll();
 ?>
