@@ -4,12 +4,12 @@ session_start();
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/auth.php';
 requireLogin();
-require_once __DIR__ . '/../includes/layout.php';
 $today = $pdo->query("SELECT COUNT(*) orders_count, COALESCE(SUM(total),0) revenue FROM orders WHERE DATE(created_at)=CURDATE() AND status <> 'cancelled'")->fetch();
 $pending = $pdo->query("SELECT COUNT(*) FROM orders WHERE status IN ('pending','preparing')")->fetchColumn();
 $lowStock = $pdo->query("SELECT COUNT(*) FROM products WHERE is_active=1 AND stock_quantity<=10")->fetchColumn();
 $recent = $pdo->query("SELECT order_number,customer_name,status,total,created_at FROM orders ORDER BY id DESC LIMIT 6")->fetchAll();
 $pageTitle='Overview'; $active='dashboard';
+require_once __DIR__.'/../includes/layout.php';
 ?>
 <div class="welcome-panel"><div><span class="eyebrow">YOUR DAILY BRIEFING</span><h2>Good coffee. Smooth operations.</h2><p>Here's what's happening in your coffee shop today.</p></div><div class="coffee-art">☕</div></div>
 <div class="row g-3 my-3">
