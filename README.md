@@ -18,6 +18,24 @@ A PHP and MySQL web application for day-to-day coffee shop operations. The app i
 
 PHP 8.1+, MySQL 8 / MariaDB, HTML, CSS, JavaScript, Bootstrap 5, Apache.
 
+## Run locally with Docker (recommended)
+
+Requirements: Docker Desktop with Docker Compose enabled.
+
+1. Clone the repository.
+2. In the project folder, run:
+   ```bash
+   docker compose up --build -d
+   ```
+3. Create your administrator account:
+   ```bash
+   docker compose exec app php setup-admin.php
+   ```
+4. Open **http://localhost:8080** and sign in with the admin credentials you just created.
+5. Stop the app with `docker compose down`. To also delete the local database volume and all local data, use `docker compose down -v`.
+
+The Compose file starts MySQL, imports the sample schema on the first database initialization, builds the PHP/Apache app, and exposes it on port 8080. The included database password is for local development only; replace it before any internet-facing deployment.
+
 ## Run locally with XAMPP
 
 1. Install XAMPP and start **Apache** and **MySQL**.
