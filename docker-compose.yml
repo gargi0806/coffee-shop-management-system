@@ -1,0 +1,31 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: coffee_shop
+      MYSQL_ROOT_PASSWORD: local_dev_root_password
+    volumes:
+      - coffee_shop_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-plocal_dev_root_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: coffee_shop
+      DB_USER: root
+      DB_PASS: local_dev_root_password
+      APP_BASE_URL: /
+    ports:
+      - "8080:80"
+volumes:
+  coffee_shop_data:
