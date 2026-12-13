@@ -14,6 +14,23 @@ A PHP and MySQL web application for day-to-day coffee shop operations. The app i
 - Daily sales summary and best-selling products
 - Prepared SQL statements, output escaping, and CSRF tokens on forms
 
+## Application walkthrough
+
+The interface is organized around five staff workflows:
+
+1. **Overview** — daily revenue, order count, in-progress orders, low-stock indicators, and recent activity.
+2. **Menu** — browse the product catalog and add menu items with a category, price, description, and opening stock.
+3. **Orders** — create customer orders, review the service queue, and update order status.
+4. **Inventory** — review on-hand quantities and adjust stock levels.
+5. **Reports** — review daily sales for the last seven days and best-selling products.
+
+The application was launched locally with Docker Compose and the dashboard, menu, orders, inventory, and reports pages were manually checked in the browser. The reports page starts with empty sales data until the first order is created.
+
+## Project links
+
+- **Source code:** https://github.com/gargi0806/coffee-shop-management-system
+- **Local demo address:** http://localhost:8080 (available only on the machine running Docker; this is not a public deployment)
+
 ## Built with
 
 PHP 8.1+, MySQL 8 / MariaDB, HTML, CSS, JavaScript, Bootstrap 5, Apache.
