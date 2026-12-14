@@ -14,6 +14,12 @@ A PHP and MySQL web application for day-to-day coffee shop operations. The app i
 - Daily sales summary and best-selling products
 - Prepared SQL statements, output escaping, and CSRF tokens on forms
 
+## Demo video
+
+Watch the Brew & Bean application walkthrough: [Brew & Bean Dashboard Demo (MP4)](./Brew_and_Bean_Dashboard_Demo.mp4).
+
+The video is a short visual walkthrough of the dashboard, menu, orders, inventory, and reports screens. The application itself runs locally with Docker Compose; it is not publicly hosted.
+
 ## Application walkthrough
 
 The interface is organized around five staff workflows:
