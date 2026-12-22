@@ -92,6 +92,23 @@ public/assets/js/       Small client-side form interaction
 setup-admin.php         Local CLI admin account initializer
 ```
 
+## Optional automated QA smoke tests
+
+A Playwright test suite checks that unauthenticated users are redirected to sign-in, invalid credentials show an error, and a disposable local administrator can open the dashboard. These tests are source-reviewed against the login and dashboard PHP pages; a live execution requires the running Docker stack and Chromium and has not yet been verified in this environment.
+
+With a local demo running, install Playwright and Chromium:
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+```
+
+Set `BREW_BEAN_BASE_URL` to your local app URL, and optionally set `BREW_BEAN_TEST_EMAIL` and `BREW_BEAN_TEST_PASSWORD` in your environment for the successful-login test. Use fictional test accounts only and never commit credentials. Run:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Current limitations
 
-The app does not process real payments, send email/SMS, or provide printable tax invoices. Menu items can be added; edit/deactivate workflows and automated tests are future improvements.
+The app does not process real payments, send email/SMS, or provide printable tax invoices. Menu items can be added; edit/deactivate workflows and broader automated test coverage are future improvements.
